@@ -1,3 +1,9 @@
+- STATUS (2026-12-19): CLOSED AND ARCHIVED. No further development. See README.md for what is
+  and is not proved and for pointers to the complete formalizations by others.
+- Everything below is the working checkpoint text of April 2026, kept for provenance only.
+  Its "Status: CI green" line is not true of `main`: the last three commits (ending at `aea5e40`)
+  fail `lake build`; the last commit that passed CI is `cac8c5d` (2026-04-22).
+
 - Status: CI green
 - Fase atual: M3 canonical even rule
 - Checkpoint atual: trivial branch fechado + witness exceptional em F_{m-2} fechada + target final reduzido ao pure tau-step target de F_{m-1}
