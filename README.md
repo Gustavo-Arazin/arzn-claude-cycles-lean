@@ -8,23 +8,31 @@ decompose the arcs of the directed torus on (Z/mZ)^3 into three directed Hamilto
 The work ran from 2026-03-16 to 2026-04-23 and targeted the closed-form rule for even m >= 8
 proved in [*A proof for the even closed-form rule in Claude's Cycles*](https://cs.stanford.edu/~knuth/even_closed_form_proof_final.pdf).
 
-## What this repository contains
+## Build status at closure
+
+`main` does **not** build. The last three commits of the working history (2026-04-22 and
+2026-04-23, ending at `aea5e40`) fail `lake build` in
+`EvenRuleTrivialBranchTrackingColor0ModCore.lean` (unknown identifiers and unsolved goals);
+this was re-checked by CI on 2026-12-19. The last commit that passed CI is `cac8c5d`
+(2026-04-22). The theorems named `*_final` in that file are therefore **not** proved.
+
+## What is machine-checked (at `cac8c5d`)
 
 - A construction-agnostic scaffold: torus model, local rules, successor maps, fibers,
-  m-step return map, and a reduction from return-orbit coverage on the fiber F_0 to
-  global reachability (`StrongReduction.lean`).
+  m-step return map, and a reduction from return-orbit coverage on the fiber F_0 plus a
+  residual normal form to global reachability (`StrongReduction.lean`).
 - The even closed-form rule as a Lean function, its exceptional fibers and residual support.
-- `canonicalEvenHasResidualNormalForm_allColors_final`: every vertex is reached from F_0
-  by a residual number of steps, for each colour.
-- `canonicalEven_globalReachability_allColors_final`: global reachability for each colour,
-  **conditional** on `ReturnOrbitCoversFiberZero`.
+- Residual witnesses for the trivial fibers (s <= m-3) and for the exceptional fiber F_{m-2}.
+- Completion targets and the residual normal form only **conditionally** on the witnesses
+  for the last fiber F_{m-1}, which were not closed.
 
 ## What it does not contain
 
 The formalization is **incomplete**. It does not prove:
 
+- the residual normal form of the even rule (open at the fiber F_{m-1});
 - that the return map of the even rule on F_0 is a single cycle (the hypothesis
-  `ReturnOrbitCoversFiberZero` is never discharged);
+  `ReturnOrbitCoversFiberZero` is never discharged) — the core of the even-case proof;
 - bijectivity of the three successor maps of the even rule;
 - `IsHamiltonian` for any colour, or the decomposition theorem itself;
 - the cases m = 4 and m = 6.
